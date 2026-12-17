@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Razorpay example</title>
+  <style>
+    body { font: 18px/1.6 system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+    button { font: inherit; font-weight: 600; min-height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+  </style>
+</head>
+<body>
+  <h1>Starter plan</h1>
+  <p>₹499</p>
+  <button id="pay" type="button">Pay ₹499</button>
+  <p id="message" role="status"></p>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const button = document.getElementById('pay');
+    const message = document.getElementById('message');
+
+    async function post(url, data) {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Something went wrong');
+      return result;
+    }
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      message.textContent = '';
+      try {
+        const order = await post('create-order.php', { product: 'starter' });
+        new Razorpay({
+          key: order.key,
+          order_id: order.order_id,
+          amount: order.amount,
+          currency: 'INR',
+          name: order.name,
+          handler: async (payment) => {
+            message.textContent = 'Checking your payment...';
+            try {
+              const result = await post('verify.php', payment);
+              message.textContent = result.status === 'paid' ? 'Payment successful. Thank you!' : result.message;
+            } catch (error) {
+              message.textContent = error.message + '. If money was deducted, please contact us before paying again.';
+            }
+          },
+          modal: { ondismiss: () => { button.disabled = false; } }
+        }).open();
+      } catch (error) {
+        message.textContent = error.message;
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
