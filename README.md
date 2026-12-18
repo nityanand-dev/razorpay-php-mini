@@ -30,10 +30,16 @@ php -S localhost:8000
 
 ## Use only the class
 
+Install it with Composer, or copy `src/Razorpay.php` to your project.
+
+```
+composer require nityanand-dev/razorpay-php-mini
+```
+
 ```php
 use NityanandDev\Razorpay;
 
-require 'src/Razorpay.php';
+require 'vendor/autoload.php'; // or 'src/Razorpay.php' if you copied the file
 
 $razorpay = new Razorpay($keyId, $keySecret);
 
