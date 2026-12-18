@@ -1,6 +1,6 @@
 # razorpay-php-mini
 
-Accept Razorpay payments in plain PHP. One small class and a working example, with no framework or Composer needed.
+Accept Razorpay payments in plain PHP. One small class and a working example, with no framework needed.
 
 It covers the three steps people often miss: setting the price on the server, checking the payment before delivery, and handling the webhook.
 
@@ -31,6 +31,8 @@ php -S localhost:8000
 ## Use only the class
 
 ```php
+use NityanandDev\Razorpay;
+
 require 'src/Razorpay.php';
 
 $razorpay = new Razorpay($keyId, $keySecret);

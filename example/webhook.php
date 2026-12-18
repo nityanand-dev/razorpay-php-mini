@@ -1,6 +1,8 @@
 <?php
 // Step 3: Razorpay calls this even if the customer closes the browser after paying.
 declare(strict_types=1);
+use NityanandDev\Razorpay;
+
 require __DIR__ . '/bootstrap.php';
 
 $body = file_get_contents('php://input');

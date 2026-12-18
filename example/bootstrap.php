@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+use NityanandDev\Razorpay;
+
 require_once __DIR__ . '/../src/Razorpay.php';
 
 $config = require __DIR__ . '/config.php';

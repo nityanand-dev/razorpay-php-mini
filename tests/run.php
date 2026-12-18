@@ -1,6 +1,8 @@
 <?php
 // Run with: php tests/run.php  (uses a fake Razorpay server, no real keys or money)
 declare(strict_types=1);
+use NityanandDev\Razorpay;
+
 require __DIR__ . '/../src/Razorpay.php';
 
 $work = sys_get_temp_dir() . '/rzp-test-' . bin2hex(random_bytes(4));

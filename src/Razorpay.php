@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+namespace NityanandDev;
+
 /** Minimal Razorpay client: create an order, read a payment, and check signatures. */
 final class Razorpay
 {
@@ -10,7 +12,7 @@ final class Razorpay
         private string $baseUrl = 'https://api.razorpay.com/v1'
     ) {
         if ($keyId === '' || $keySecret === '') {
-            throw new InvalidArgumentException('Razorpay key ID and secret are required');
+            throw new \InvalidArgumentException('Razorpay key ID and secret are required');
         }
     }
 
@@ -18,7 +20,7 @@ final class Razorpay
     public function createOrder(int $amount, string $receipt): array
     {
         if ($amount < 100) {
-            throw new InvalidArgumentException('Amount must be at least 100 paise');
+            throw new \InvalidArgumentException('Amount must be at least 100 paise');
         }
         return $this->request('POST', '/orders', [
             'amount' => $amount,
@@ -63,12 +65,12 @@ final class Razorpay
         $response = curl_exec($curl);
         $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         if ($response === false) {
-            throw new RuntimeException('Could not reach Razorpay: ' . curl_error($curl));
+            throw new \RuntimeException('Could not reach Razorpay: ' . curl_error($curl));
         }
         $data = json_decode($response, true);
         if ($status < 200 || $status >= 300 || !is_array($data)) {
             $reason = is_array($data) ? ($data['error']['description'] ?? 'unknown error') : 'unreadable reply';
-            throw new RuntimeException("Razorpay error ($status): $reason");
+            throw new \RuntimeException("Razorpay error ($status): $reason");
         }
         return $data;
     }
